@@ -1,0 +1,761 @@
+# =====================================================================
+# CONFIGURAÇÃO DO TUI LAYOUT MANAGER - SHANTILLY
+# =====================================================================
+# Este arquivo define configurações completas para o gerenciador de layouts
+# da interface de terminal (TUI), incluindo containers, temas, comportamentos
+# e interações para criação e gerenciamento de layouts complexos.
+#
+# FUNCIONALIDADES:
+# - Containers horizontais e verticais configuráveis
+# - Sistema de temas avançado com múltiplas opções visuais
+# - Templates de layout reutilizáveis
+# - Validações de dimensões e constraints
+# - Comportamentos interativos e navegação
+# - Sistema de preview de layouts
+# =====================================================================
+
+# Metadados da configuração do layout manager
+metadata:
+  version: "1.0.0"
+  name: "Shantilly TUI Layout Manager"
+  description: "Gerenciador avançado de layouts para interfaces de terminal"
+  author: "Shantilly Team"
+  tags:
+    - layout
+    - tui
+    - interface
+    - terminal
+    - container
+  created_at: "2025-10-15T00:00:00Z"
+  updated_at: "2025-10-15T00:00:00Z"
+
+# Configurações globais da aplicação
+globals:
+  # Tema padrão para todos os componentes
+  theme:
+    name: "shantilly_default"
+    # Paleta de cores principal
+    colors:
+      primary: "#4A90E2"
+      secondary: "#50C878"
+      accent: "#FF6B6B"
+      success: "#32CD32"
+      warning: "#FFD700"
+      error: "#DC143C"
+      info: "#87CEEB"
+      # Fundo e texto
+      background: "#1C1C1E"
+      surface: "#2C2C2E"
+      foreground: "#FFFFFF"
+      muted: "#8E8E93"
+      border: "#48484A"
+      # Estados especiais
+      hover: "#3A3A3C"
+      focus: "#4A90E2"
+      selected: "#2563eb"
+      disabled: "#48484A"
+
+  # Configurações padrão de layout
+  layout:
+    default_direction: "vertical"
+    default_gap: 1
+    default_justify: "start"
+    default_align: "stretch"
+    min_width: 40
+    min_height: 10
+    max_width: 240
+    max_height: 60
+
+  # Configurações de navegação global
+  navigation:
+    tab_navigation: true
+    arrow_navigation: true
+    mouse_navigation: true
+    vim_navigation: true
+    wrap_around: true
+    auto_focus: true
+    focus_ring: true
+    # Estilo de foco padrão
+    focus_style:
+      foreground: "#FFFFFF"
+      background: "#4A90E2"
+      bold: true
+      underline: false
+
+  # Internacionalização
+  i18n:
+    locale: "pt-BR"
+    fallback_locale: "en-US"
+    messages:
+      "pt-BR":
+        layout_created: "Layout criado com sucesso"
+        layout_updated: "Layout atualizado"
+        layout_deleted: "Layout removido"
+        invalid_dimensions: "Dimensões inválidas"
+        container_empty: "Container vazio"
+        required_field: "Campo obrigatório"
+        confirm_delete: "Confirmar exclusão?"
+        preview_mode: "Modo de preview"
+
+# ==========================================
+# TEMPLATES DE LAYOUT PRÉ-DEFINIDOS
+# ==========================================
+layout_templates:
+  # Template básico de duas colunas
+  two_column:
+    id: "two_column_template"
+    name: "Duas Colunas"
+    description: "Layout com painel lateral e conteúdo principal"
+    direction: "horizontal"
+    split: 30
+    gap: 1
+    children:
+      - id: "sidebar"
+        type: "container"
+        direction: "vertical"
+        width: 30
+        height: "100%"
+        style:
+          border: "right"
+          foreground: "#4A90E2"
+      - id: "main_content"
+        type: "container"
+        direction: "vertical"
+        width: 70
+        height: "100%"
+        style:
+          padding: 1
+
+  # Template de três painéis
+  three_panel:
+    id: "three_panel_template"
+    name: "Três Painéis"
+    description: "Layout com navegação, conteúdo e informações"
+    direction: "horizontal"
+    gap: 1
+    children:
+      - id: "navigation"
+        type: "container"
+        direction: "vertical"
+        width: 20
+        height: "100%"
+        style:
+          border: "right"
+          foreground: "#50C878"
+      - id: "content"
+        type: "container"
+        direction: "vertical"
+        width: 60
+        height: "100%"
+      - id: "info"
+        type: "container"
+        direction: "vertical"
+        width: 20
+        height: "100%"
+        style:
+          border: "left"
+          foreground: "#FF6B6B"
+
+  # Template fullscreen com header
+  fullscreen_with_header:
+    id: "fullscreen_header_template"
+    name: "Fullscreen com Cabeçalho"
+    description: "Layout maximizado com barra de título"
+    direction: "vertical"
+    gap: 0
+    children:
+      - id: "header"
+        type: "container"
+        direction: "horizontal"
+        height: 3
+        width: "100%"
+        style:
+          border: "bottom"
+          foreground: "#4A90E2"
+          background: "#2C2C2E"
+      - id: "body"
+        type: "container"
+        direction: "vertical"
+        height: "auto"
+        width: "100%"
+        style:
+          padding: 1
+
+# ==========================================
+# COMPONENTES PRINCIPAIS
+# ==========================================
+components:
+  # Container principal do layout manager
+  - id: "layout_manager_main"
+    type: "layout"
+    direction: "vertical"
+    gap: 1
+    children:
+      # Barra de ferramentas superior
+      - id: "toolbar"
+        type: "layout"
+        direction: "horizontal"
+        height: 3
+        width: "100%"
+        style:
+          border: "bottom"
+          foreground: "#4A90E2"
+          background: "#2C2C2E"
+        children:
+          - id: "title"
+            type: "text"
+            content: "🎨 Shantilly Layout Manager"
+            width: 30
+            style:
+              bold: true
+              foreground: "#FFFFFF"
+          - id: "actions"
+            type: "layout"
+            direction: "horizontal"
+            width: "auto"
+            children:
+              - id: "btn_new"
+                type: "button"
+                label: "➕ Novo"
+                width: 10
+                style:
+                  foreground: "#50C878"
+                  background: "#2C2C2E"
+                shortcut: "ctrl+n"
+              - id: "btn_preview"
+                type: "button"
+                label: "👁 Preview"
+                width: 12
+                style:
+                  foreground: "#87CEEB"
+                  background: "#2C2C2E"
+                shortcut: "ctrl+p"
+              - id: "btn_export"
+                type: "button"
+                label: "💾 Exportar"
+                width: 12
+                style:
+                  foreground: "#FFD700"
+                  background: "#2C2C2E"
+                shortcut: "ctrl+e"
+
+      # Área principal dividida
+      - id: "main_area"
+        type: "layout"
+        direction: "horizontal"
+        gap: 1
+        split: 60
+        children:
+          # Lista de layouts (esquerda)
+          - id: "layouts_list"
+            type: "list"
+            title: "📋 Layouts Disponíveis"
+            width: 40
+            height: "auto"
+            items: [] # Será populado dinamicamente
+            multiselect: false
+            searchable: true
+            filterable: true
+            style:
+              foreground: "#FFFFFF"
+              background: "#2C2C2E"
+            border:
+              style: "rounded"
+              foreground: "#4A90E2"
+            padding:
+              left: 1
+              right: 1
+              top: 1
+              bottom: 1
+
+          # Área de configuração/preview (direita)
+          - id: "config_area"
+            type: "tabs"
+            width: "auto"
+            height: "auto"
+            tabs:
+              - id: "tab_config"
+                title: "⚙️ Configuração"
+                content:
+                  id: "layout_config_form"
+                  type: "form"
+                  title: "Configurações do Layout"
+                  submit_label: "💾 Salvar"
+                  cancel_label: "❌ Cancelar"
+                  reset_label: "🔄 Resetar"
+                  fields:
+                    - id: "layout_name"
+                      type: "textinput"
+                      name: "name"
+                      label: "Nome do Layout:"
+                      placeholder: "Digite o nome do layout"
+                      validation:
+                        required: true
+                        min_length: 3
+                        max_length: 50
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#4A90E2"
+                      padding:
+                        left: 1
+                        right: 1
+                      dimensions:
+                        width: 30
+                        height: 3
+
+                    - id: "layout_description"
+                      type: "textarea"
+                      name: "description"
+                      label: "Descrição:"
+                      placeholder: "Descreva o propósito deste layout"
+                      validation:
+                        required: false
+                        max_length: 200
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#4A90E2"
+                      dimensions:
+                        width: 40
+                        height: 5
+
+                    - id: "layout_direction"
+                      type: "select"
+                      name: "direction"
+                      label: "Direção:"
+                      options:
+                        - label: "↕️ Vertical"
+                          value: "vertical"
+                        - label: "↔️ Horizontal"
+                          value: "horizontal"
+                      validation:
+                        required: true
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#50C878"
+
+                    - id: "layout_width"
+                      type: "number"
+                      name: "width"
+                      label: "Largura:"
+                      placeholder: "120"
+                      validation:
+                        required: true
+                        min: 40
+                        max: 240
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#4A90E2"
+                      dimensions:
+                        width: 10
+                        height: 3
+
+                    - id: "layout_height"
+                      type: "number"
+                      name: "height"
+                      label: "Altura:"
+                      placeholder: "30"
+                      validation:
+                        required: true
+                        min: 10
+                        max: 60
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#4A90E2"
+                      dimensions:
+                        width: 10
+                        height: 3
+
+                    - id: "layout_split"
+                      type: "slider"
+                      name: "split"
+                      label: "Divisão (%):"
+                      help: "Percentual de divisão para containers"
+                      min: 10
+                      max: 90
+                      step: 5
+                      default: 50
+                      style:
+                        foreground: "#4A90E2"
+                      dimensions:
+                        width: 30
+                        height: 3
+
+              - id: "tab_preview"
+                title: "👁 Preview"
+                content:
+                  id: "layout_preview"
+                  type: "layout"
+                  direction: "{{layout_direction}}"
+                  width: "{{layout_width}}"
+                  height: "{{layout_height}}"
+                  gap: 1
+                  style:
+                    border: "double"
+                    foreground: "#50C878"
+                    background: "#1C1C1E"
+                  padding:
+                    left: 2
+                    right: 2
+                    top: 1
+                    bottom: 1
+
+              - id: "tab_containers"
+                title: "📦 Containers"
+                content:
+                  id: "containers_manager"
+                  type: "layout"
+                  direction: "vertical"
+                  gap: 1
+                  children:
+                    - id: "containers_list"
+                      type: "list"
+                      title: "Containers do Layout"
+                      items: [] # Containers dinâmicos
+                      style:
+                        foreground: "#FFFFFF"
+                        background: "#2C2C2E"
+                      border:
+                        style: "rounded"
+                        foreground: "#FF6B6B"
+                      padding:
+                        left: 1
+                        right: 1
+                        top: 1
+                        bottom: 1
+
+                    - id: "container_actions"
+                      type: "layout"
+                      direction: "horizontal"
+                      height: 3
+                      children:
+                        - id: "btn_add_container"
+                          type: "button"
+                          label: "➕ Adicionar"
+                          width: 15
+                          style:
+                            foreground: "#50C878"
+                        - id: "btn_remove_container"
+                          type: "button"
+                          label: "➖ Remover"
+                          width: 15
+                          style:
+                            foreground: "#DC143C"
+                        - id: "btn_edit_container"
+                          type: "button"
+                          label: "✏️ Editar"
+                          width: 15
+                          style:
+                            foreground: "#4A90E2"
+
+# ==========================================
+# CONFIGURAÇÕES DE NAVEGAÇÃO
+# ==========================================
+navigation:
+  initial_focus: "layouts_list"
+  focus_order:
+    - "layouts_list"
+    - "layout_name"
+    - "layout_description"
+    - "layout_direction"
+    - "layout_width"
+    - "layout_height"
+    - "layout_split"
+    - "btn_new"
+    - "btn_preview"
+    - "btn_export"
+    - "btn_add_container"
+    - "btn_remove_container"
+    - "btn_edit_container"
+
+  focus_cycle: "wrap"
+  shortcuts:
+    # Navegação básica
+    up:
+      key: "up"
+      action: "focus_previous"
+      global: true
+    down:
+      key: "down"
+      action: "focus_next"
+      global: true
+    tab:
+      key: "tab"
+      action: "focus_next"
+      global: true
+
+    # Ações de layout
+    new_layout:
+      key: "ctrl+n"
+      action: "create_layout"
+      component: "layout_config_form"
+      global: true
+    preview_layout:
+      key: "ctrl+p"
+      action: "toggle_preview"
+      component: "layout_preview"
+      global: true
+    export_layout:
+      key: "ctrl+e"
+      action: "export_layout"
+      component: "layout_config_form"
+      global: true
+
+    # Gerenciamento de containers
+    add_container:
+      key: "ctrl+a"
+      action: "add_container"
+      component: "containers_manager"
+      global: true
+    remove_container:
+      key: "ctrl+r"
+      action: "remove_container"
+      component: "containers_manager"
+      global: true
+
+    # Utilitários
+    help:
+      key: "f1"
+      action: "show_help"
+      global: true
+    quit:
+      key: "ctrl+c"
+      action: "quit"
+      global: true
+    save:
+      key: "ctrl+s"
+      action: "save_layout"
+      global: true
+
+# ==========================================
+# DADOS E VARIÁVEIS
+# ==========================================
+data:
+  variables:
+    # Configurações padrão
+    default_layout_width: 120
+    default_layout_height: 30
+    default_container_gap: 1
+    max_containers: 10
+
+    # Templates disponíveis
+    available_templates:
+      - "two_column"
+      - "three_panel"
+      - "fullscreen_with_header"
+
+    # Direções possíveis
+    layout_directions:
+      - "vertical"
+      - "horizontal"
+
+  # Bindings para transformação de dados
+  bindings:
+    layout_export:
+      source: "layout_config_form"
+      target: "export_file"
+      transform: "yaml"
+      format:
+        pretty: true
+        include_metadata: true
+
+# ==========================================
+# EVENTOS E AÇÕES
+# ==========================================
+events:
+  # Eventos de inicialização
+  on_load:
+    - action: "load_templates"
+      data:
+        templates: "{{available_templates}}"
+    - action: "set_theme"
+      component: "globals"
+      data:
+        theme: "shantilly_default"
+
+  # Eventos de mudança de foco
+  on_focus:
+    layouts_list:
+      - action: "load_layout_config"
+        target: "layout_config_form"
+    btn_preview:
+      - action: "render_preview"
+        target: "layout_preview"
+
+  # Eventos de mudança de valores
+  on_change:
+    layout_direction:
+      - action: "update_preview_direction"
+        target: "layout_preview"
+    layout_width:
+      - action: "update_preview_width"
+        target: "layout_preview"
+    layout_height:
+      - action: "update_preview_height"
+        target: "layout_preview"
+
+  # Eventos de submit dos formulários
+  on_submit:
+    layout_config_form:
+      - action: "validate_layout"
+        rules:
+          - name: "required"
+          - width: "min:40|max:240"
+          - height: "min:10|max:60"
+      - action: "save_layout"
+        format: "yaml"
+      - action: "update_layouts_list"
+        target: "layouts_list"
+      - action: "show_notification"
+        message: "Layout salvo com sucesso!"
+        type: "success"
+
+# ==========================================
+# VALIDAÇÕES GLOBAIS
+# ==========================================
+validation:
+  strict: true
+  show_errors: true
+  real_time: true
+  rules:
+    layout_name:
+      type: "pattern"
+      value: "^[a-zA-Z0-9_-]+$"
+      message: "Nome deve conter apenas letras, números, hífen e underscore"
+    layout_width:
+      type: "range"
+      min: 40
+      max: 240
+      message: "Largura deve estar entre 40 e 240 caracteres"
+    layout_height:
+      type: "range"
+      min: 10
+      max: 60
+      message: "Altura deve estar entre 10 e 60 linhas"
+    layout_description:
+      type: "length"
+      max: 200
+      message: "Descrição deve ter no máximo 200 caracteres"
+
+# ==========================================
+# CONFIGURAÇÕES DE SAÍDA
+# ==========================================
+output:
+  destination: "stdout"
+  format: "yaml"
+  options:
+    pretty: true
+    include_metadata: true
+    include_timestamps: true
+    compress: false
+  # Destinos alternativos
+  destinations:
+    file:
+      path: "./exports/layout-{{layout_name}}.yaml"
+      format: "yaml"
+      pretty: true
+    clipboard:
+      format: "json"
+      pretty: false
+
+# ==========================================
+# MODO REMOTO (OPCIONAL)
+# ==========================================
+remote:
+  mode: "local"
+  # Para integração futura com servidores remotos
+  # sync:
+  #   enabled: false
+  #   server: "layout-server.example.com"
+  #   port: 8080
+  #   endpoint: "/layouts"
+
+# ==========================================
+# MONITORAMENTO E LOGGING
+# ==========================================
+monitoring:
+  logging:
+    enabled: true
+    level: "info"
+    output: "stdout"
+    format: "json"
+    include_timestamps: true
+  metrics:
+    enabled: true
+    interval: 60
+    collectors:
+      - "layouts_created"
+      - "layouts_modified"
+      - "containers_added"
+      - "preview_generated"
+
+# ==========================================
+# TESTES E QUALIDADE
+# ==========================================
+testing:
+  coverage:
+    enabled: true
+    minimum: 80.0
+    exclude:
+      - "testdata"
+      - "mocks"
+  benchmark:
+    enabled: true
+    count: 3
+    timeout: "30s"
+    memory: true
+    cpu: true
+  # Testes de integração
+  integration:
+    enabled: true
+    timeout: "60s"
+    retries: 3
+
+# ==========================================
+# CONFIGURAÇÕES AVANÇADAS
+# ==========================================
+advanced:
+  # Cache de layouts
+  cache:
+    enabled: true
+    ttl: 3600 # 1 hora
+    max_size: 100
+    path: "./cache/layouts"
+
+  # Plugins e extensões
+  plugins:
+    enabled: false
+    path: "./plugins"
+    allowed_types:
+      - "layout_provider"
+      - "theme_provider"
+      - "export_provider"
+
+  # Backup automático
+  backup:
+    enabled: true
+    interval: 300 # 5 minutos
+    path: "./backups/layouts"
+    max_backups: 10
+    compress: true
+
+  # Configurações de performance
+  performance:
+    max_concurrent_previews: 3
+    preview_timeout: 10
+    debounce_delay: 300
+    lazy_loading: true

@@ -1,0 +1,49 @@
+# Definir o padrão de fim de linha para arquivos de texto
+* text=auto
+
+# Arquivos de código fonte Go
+*.go text eol=lf
+
+# Arquivos de configuração
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+
+# Scripts
+*.sh text eol=lf
+
+# Documentação
+*.md text eol=lf
+
+# Arquivos binários
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+
+# Imagens
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf
+
+# Fontes
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# Arquivos compactados
+*.zip binary
+*.tar binary
+*.gz binary
+*.bz2 binary
+*.xz binary
+
+# Arquivos de dados
+*.db binary
+*.sqlite binary
+*.sqlite3 binary

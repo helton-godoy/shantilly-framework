@@ -1,0 +1,581 @@
+# =====================================================================
+# CONFIGURAÇÃO DE EXEMPLO - ASSISTENTE DE CONFIGURAÇÃO DE SERVIDOR
+# =====================================================================
+# Este arquivo demonstra como usar o Shantilly para criar uma interface
+# interativa de configuração de servidor com validações avançadas.
+#
+# FUNCIONALIDADES DEMONSTRADAS:
+# - Layouts aninhados (horizontal/vertical)
+# - Formulários com validações complexas
+# - Menus interativos com navegação
+# - Sistema de abas para organização
+# - Temas e estilos personalizados
+# - Validações em tempo real
+# - Componentes avançados (checkbox, select, etc.)
+# =====================================================================
+# Metadados da configuração
+metadata:
+  version: "1.0.0"
+  name: "Assistente de Configuração de Servidor"
+  description: "Interface interativa para configuração de servidores web"
+  author: "Shantilly Team"
+  tags:
+    - servidor
+    - configuração
+    - assistente
+# Configurações globais da aplicação
+globals:
+  # Tema personalizado para a interface
+  theme:
+    name: "moderno"
+    primary: "#4A90E2"
+    secondary: "#50C878"
+    success: "#32CD32"
+    warning: "#FFD700"
+    error: "#DC143C"
+    info: "#87CEEB"
+    background: "#1C1C1E"
+    foreground: "#FFFFFF"
+    border: "#4A4A4A"
+  # Configurações de layout global
+  layout:
+    direction: "vertical"
+    gap: 1
+    justify: "start"
+    align: "stretch"
+  # Configurações de navegação
+  navigation:
+    tab_navigation: true
+    arrow_navigation: true
+    mouse_navigation: true
+    wrap_around: true
+    auto_focus: true
+    focus_style:
+      foreground: "#FFFFFF"
+      background: "#4A90E2"
+      bold: true
+  # Internacionalização (exemplo)
+  i18n:
+    locale: "pt-BR"
+    fallback_locale: "en-US"
+    messages:
+      "pt-BR":
+        required: "Campo obrigatório"
+        invalid_email: "E-mail inválido"
+        password_weak: "Senha muito fraca"
+        confirm_exit: "Deseja sair sem salvar?"
+# Componentes principais da interface
+components:
+  # ==========================================
+  # ABA 1: CONFIGURAÇÕES BÁSICAS DO SERVIDOR
+  # ==========================================
+  - id: "aba_basico"
+    type: "tabs"
+    tabs:
+      - id: "aba_basico"
+        title: "🏠 Básico"
+        content:
+          id: "form_basico"
+          type: "form"
+          title: "Configurações Básicas do Servidor"
+          submit_label: "Próximo ➡️"
+          cancel_label: "Cancelar"
+          reset_label: "Limpar"
+          submit_on_enter: true
+          clear_on_submit: false
+          # Campos do formulário básico
+          fields:
+            # Nome do servidor
+            - id: "servidor_nome"
+              type: "textinput"
+              name: "server_name"
+              label: "Nome do Servidor:"
+              placeholder: "Digite o nome do servidor (ex: web-server-01)"
+              help: "Nome identificador único para o servidor"
+              validation:
+                required: true
+                min_length: 3
+                max_length: 50
+                pattern: "^[a-zA-Z0-9_-]+$"
+                message: "Nome deve conter apenas letras, números, hífen e underscore"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#4A90E2"
+              padding:
+                left: 2
+                right: 2
+                top: 1
+                bottom: 1
+              dimensions:
+                width: 50
+                height: 3
+            # Ambiente de implantação
+            - id: "servidor_ambiente"
+              type: "select"
+              name: "environment"
+              label: "Ambiente:"
+              placeholder: "Selecione o ambiente"
+              help: "Ambiente onde o servidor será implantado"
+              validation:
+                required: true
+                message: "Selecione um ambiente válido"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#50C878"
+              options:
+                - label: "🐳 Desenvolvimento (Local)"
+                  value: "development"
+                  description: "Ambiente local para desenvolvimento"
+                - label: "🧪 Homologação (Staging)"
+                  value: "staging"
+                  description: "Ambiente para testes de integração"
+                - label: "🚀 Produção (Production)"
+                  value: "production"
+                  description: "Ambiente de produção - CUIDADO!"
+            # Porta do servidor
+            - id: "servidor_porta"
+              type: "number"
+              name: "port"
+              label: "Porta do Servidor:"
+              placeholder: "80"
+              help: "Porta onde o servidor web irá escutar"
+              validation:
+                required: true
+                min_length: 2
+                max_length: 5
+                pattern: "^[0-9]+$"
+                message: "Porta deve ser um número válido"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#4A90E2"
+              padding:
+                left: 2
+                right: 2
+              dimensions:
+                width: 10
+                height: 3
+            # SSL/TLS habilitado
+            - id: "servidor_ssl"
+              type: "checkbox"
+              name: "ssl_enabled"
+              label: "Habilitar SSL/TLS (HTTPS)"
+              help: "Ativar suporte a conexões seguras"
+              validation:
+                required: false
+              style:
+                foreground: "#50C878"
+            # Certificado SSL (condicional)
+            - id: "servidor_cert_path"
+              type: "filepicker"
+              name: "ssl_cert_path"
+              label: "Caminho do Certificado SSL:"
+              placeholder: "/etc/ssl/certs/server.crt"
+              help: "Caminho completo para o arquivo de certificado"
+              validation:
+                required: false
+                depends_on: ["servidor_ssl"]
+                message: "Selecione o certificado SSL"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#FFD700"
+              padding:
+                left: 2
+                right: 2
+              dimensions:
+                width: 60
+                height: 3
+              filter: "*.crt,*.pem"
+            # Chave privada SSL (condicional)
+            - id: "servidor_key_path"
+              type: "filepicker"
+              name: "ssl_key_path"
+              label: "Caminho da Chave Privada:"
+              placeholder: "/etc/ssl/private/server.key"
+              help: "Caminho completo para a chave privada"
+              validation:
+                required: false
+                depends_on: ["servidor_ssl"]
+                message: "Selecione a chave privada SSL"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#FFD700"
+              padding:
+                left: 2
+                right: 2
+              dimensions:
+                width: 60
+                height: 3
+              filter: "*.key"
+      # ==========================================
+      # ABA 2: CONFIGURAÇÕES AVANÇADAS
+      # ==========================================
+      - id: "aba_avancado"
+        title: "⚙️  Avançado"
+        content:
+          id: "form_avancado"
+          type: "form"
+          title: "Configurações Avançadas"
+          submit_label: "Próximo ➡️"
+          cancel_label: "Voltar"
+          reset_label: "Limpar"
+          submit_on_enter: true
+          fields:
+            # Workers do servidor
+            - id: "workers_count"
+              type: "slider"
+              name: "worker_processes"
+              label: "Número de Workers:"
+              help: "Quantidade de processos worker para processar requisições"
+              validation:
+                required: true
+                min_length: 1
+                max_length: 2
+                message: "Selecione entre 1 e 16 workers"
+              style:
+                foreground: "#4A90E2"
+              dimensions:
+                width: 30
+                height: 3
+              min: 1
+              max: 16
+              step: 1
+              default: 4
+            # Memória máxima
+            - id: "memoria_max"
+              type: "number"
+              name: "max_memory"
+              label: "Memória Máxima (MB):"
+              placeholder: "512"
+              help: "Limite máximo de memória por processo"
+              validation:
+                required: true
+                min_length: 2
+                max_length: 4
+                pattern: "^[0-9]+$"
+                message: "Digite um valor numérico válido"
+              style:
+                foreground: "#FFFFFF"
+                background: "#2C2C2E"
+              border:
+                style: "rounded"
+                foreground: "#50C878"
+              padding:
+                left: 2
+                right: 2
+              dimensions:
+                width: 15
+                height: 3
+            # Timezone
+            - id: "servidor_timezone"
+              type: "select"
+              name: "timezone"
+              label: "Timezone:"
+              placeholder: "America/Sao_Paulo"
+              help: "Fuso horário do servidor"
+              validation:
+                required: true
+              options:
+                - label: "🇧🇷 América/São Paulo (UTC-3)"
+                  value: "America/Sao_Paulo"
+                - label: "🇺🇸 América/Nova York (UTC-5)"
+                  value: "America/New_York"
+                - label: "🇬🇧 Europa/Londres (UTC+0)"
+                  value: "Europe/London"
+                - label: "🇯🇵 Ásia/Tóquio (UTC+9)"
+                  value: "Asia/Tokyo"
+                - label: "🇦🇺 Pacífico/Sydney (UTC+10)"
+                  value: "Australia/Sydney"
+            # Logs detalhados
+            - id: "logs_detalhado"
+              type: "checkbox"
+              name: "detailed_logging"
+              label: "Habilitar logs detalhados"
+              help: "Ativar logging detalhado para debug"
+              validation:
+                required: false
+            # Backup automático
+            - id: "backup_automatico"
+              type: "checkbox"
+              name: "auto_backup"
+              label: "Habilitar backup automático"
+              help: "Criar backups automáticos das configurações"
+              validation:
+                required: false
+      # ==========================================
+      # ABA 3: REVISÃO E CONFIRMAÇÃO
+      # ==========================================
+      - id: "aba_revisao"
+        title: "✅ Revisão"
+        content:
+          id: "layout_revisao"
+          type: "layout"
+          direction: "vertical"
+          split: 70
+          children:
+            # Painel de revisão (lado esquerdo)
+            - id: "painel_revisao"
+              type: "layout"
+              direction: "vertical"
+              children:
+                - id: "titulo_revisao"
+                  type: "text"
+                  content: "📋 RESUMO DA CONFIGURAÇÃO"
+                  style:
+                    bold: true
+                    foreground: "#50C878"
+                  padding:
+                    bottom: 1
+                - id: "lista_configuracoes"
+                  type: "list"
+                  items:
+                    - "Nome do Servidor: {{servidor_nome}}"
+                    - "Ambiente: {{servidor_ambiente}}"
+                    - "Porta: {{servidor_porta}}"
+                    - "SSL Habilitado: {{servidor_ssl}}"
+                    - "Workers: {{workers_count}}"
+                    - "Memória Máx: {{memoria_max}} MB"
+                    - "Timezone: {{servidor_timezone}}"
+                    - "Logs Detalhados: {{logs_detalhado}}"
+                    - "Backup Automático: {{backup_automatico}}"
+                  style:
+                    foreground: "#FFFFFF"
+                  border:
+                    style: "rounded"
+                    foreground: "#4A90E2"
+                  padding:
+                    left: 2
+                    right: 2
+                    top: 1
+                    bottom: 1
+            # Painel de ações (lado direito)
+            - id: "painel_acoes"
+              type: "layout"
+              direction: "horizontal"
+              children:
+                - id: "form_confirmacao"
+                  type: "form"
+                  title: "Confirmação"
+                  submit_label: "🚀 Aplicar Configuração"
+                  cancel_label: "⬅️  Voltar"
+                  reset_label: "🔄 Reiniciar"
+                  submit_on_enter: true
+                  fields:
+                    - id: "confirmar_aplicacao"
+                      type: "checkbox"
+                      name: "confirm_apply"
+                      label: "Confirmo que revisei todas as configurações"
+                      validation:
+                        required: true
+                        message: "Confirmação obrigatória"
+                      style:
+                        foreground: "#FFD700"
+                      help: "Certifique-se de revisar todas as configurações antes de aplicar"
+  # ==========================================
+  # COMPONENTE AUXILIAR: MENU DE AJUDA
+  # ==========================================
+  - id: "menu_ajuda"
+    type: "menu"
+    title: "📖 Central de Ajuda"
+    items:
+      - id: "ajuda_basico"
+        label: "📚 Guia Básico"
+        value: "guia_basico"
+        description: "Introdução ao assistente de configuração"
+        icon: "📖"
+        shortcut: "F1"
+      - id: "ajuda_ssl"
+        label: "🔒 Configuração SSL"
+        value: "guia_ssl"
+        description: "Como configurar certificados SSL/TLS"
+        icon: "🔐"
+        shortcut: "F2"
+      - id: "ajuda_seguranca"
+        label: "🛡️  Segurança"
+        value: "guia_seguranca"
+        description: "Melhores práticas de segurança"
+        icon: "🛡️"
+        shortcut: "F3"
+      - id: "ajuda_suporte"
+        label: "🎫 Suporte"
+        value: "contato_suporte"
+        description: "Entre em contato conosco"
+        icon: "💬"
+        shortcut: "F12"
+    multiselect: false
+    searchable: true
+    filterable: true
+    style:
+      foreground: "#FFFFFF"
+      background: "#2C2C2E"
+    border:
+      style: "double"
+      foreground: "#50C878"
+    padding:
+      left: 2
+      right: 2
+      top: 1
+      bottom: 1
+# ==========================================
+# CONFIGURAÇÕES DE NAVEGAÇÃO
+# ==========================================
+navigation:
+  initial_focus: "servidor_nome"
+  focus_order:
+    - "servidor_nome"
+    - "servidor_ambiente"
+    - "servidor_porta"
+    - "servidor_ssl"
+    - "servidor_cert_path"
+    - "servidor_key_path"
+    - "workers_count"
+    - "memoria_max"
+    - "servidor_timezone"
+    - "logs_detalhado"
+    - "backup_automatico"
+    - "confirmar_aplicacao"
+  focus_cycle: "wrap"
+  shortcuts:
+    ajuda:
+      key: "f1"
+      action: "show_help"
+      component: "menu_ajuda"
+      global: true
+    sair:
+      key: "ctrl+c"
+      action: "quit"
+      global: true
+    salvar:
+      key: "ctrl+s"
+      action: "save_config"
+      global: true
+# ==========================================
+# DADOS E VARIÁVEIS
+# ==========================================
+data:
+  variables:
+    config_version: "1.0.0"
+    template_base: "/etc/shantilly/templates"
+    backup_path: "/var/backups/shantilly"
+  bindings:
+    servidor_config:
+      source: "form_basico"
+      target: "config_file"
+      transform: "json"
+# ==========================================
+# EVENTOS E AÇÕES
+# ==========================================
+events:
+  on_load:
+    - action: "set_theme"
+      component: "globals"
+      data:
+        theme: "moderno"
+  on_change:
+    servidor_ssl:
+      - action: "toggle_visibility"
+        target: "servidor_cert_path"
+      - action: "toggle_visibility"
+        target: "servidor_key_path"
+    servidor_ambiente:
+      - action: "set_defaults"
+        target: "servidor_porta"
+        data:
+          development: "8080"
+          staging: "8081"
+          production: "80"
+  on_submit:
+    - action: "validate_all"
+      format: "json"
+    - action: "generate_config"
+      format: "yaml"
+    - action: "show_summary"
+# ==========================================
+# VALIDAÇÕES GLOBAIS
+# ==========================================
+validation:
+  strict: true
+  show_errors: true
+  real_time: true
+  rules:
+    servidor_nome:
+      type: "pattern"
+      value: "^[a-zA-Z0-9_-]+$"
+      message: "Nome deve conter apenas caracteres alfanuméricos, hífen e underscore"
+    servidor_porta:
+      type: "pattern"
+      value: "^[0-9]{2,5}$"
+      message: "Porta deve ser um número entre 1 e 65535"
+    servidor_timezone:
+      type: "required"
+      message: "Timezone é obrigatório para configuração correta"
+# ==========================================
+# CONFIGURAÇÕES DE SAÍDA
+# ==========================================
+output:
+  destination: "stdout"
+  format: "json"
+  options:
+    pretty: true
+    include_metadata: true
+    include_timestamps: true
+    compress: false
+# ==========================================
+# MODO REMOTO (OPCIONAL)
+# ==========================================
+remote:
+  mode: "local"
+  # Para ativar modo remoto SSH:
+  # mode: "ssh"
+  # connection:
+  #   host: "servidor-remoto.example.com"
+  #   port: 22
+  #   timeout: 30
+  #   retry: 3
+  #   keepalive: true
+# ==========================================
+# MONITORAMENTO E LOGGING
+# ==========================================
+monitoring:
+  logging:
+    enabled: true
+    level: "info"
+    output: "stdout"
+    format: "json"
+  metrics:
+    enabled: false
+    endpoint: "localhost:9090"
+    interval: 30
+    collectors:
+      - "memory"
+      - "cpu"
+# ==========================================
+# TESTES E QUALIDADE
+# ==========================================
+testing:
+  coverage:
+    enabled: true
+    minimum: 85.0
+    exclude:
+      - "mocks"
+      - "testdata"
+  benchmark:
+    enabled: true
+    count: 5
+    timeout: "30s"
+    memory: true
+    cpu: true

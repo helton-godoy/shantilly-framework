@@ -1,0 +1,321 @@
+metadata:
+  version: "1.0.0"
+  name: "Exemplo Básico - Shantilly"
+  description: "Demonstração básica dos recursos do Shantilly TUI Framework"
+  author: "Shantilly Team"
+  tags:
+    - exemplo
+    - básico
+    - tutorial
+
+globals:
+  theme:
+    name: "moderno"
+    primary: "#4A90E2"
+    secondary: "#50C878"
+    success: "#28A745"
+    warning: "#FFC107"
+    error: "#DC3545"
+    background: "#FFFFFF"
+    foreground: "#212529"
+
+  navigation:
+    tab_navigation: true
+    arrow_navigation: true
+    mouse_navigation: true
+    wrap_around: true
+
+components:
+  - id: "layout_principal"
+    type: "layout"
+    direction: "vertical"
+    children:
+      # Cabeçalho
+      - id: "cabecalho"
+        type: "text"
+        content: "🎯 Shantilly TUI Framework - Exemplo Básico"
+        style:
+          bold: true
+          foreground: "#4A90E2"
+          background: "#F8F9FA"
+          padding: 1
+          margin: 0
+          border:
+            style: "rounded"
+            foreground: "#4A90E2"
+
+      # Layout horizontal com duas colunas
+      - id: "conteudo_principal"
+        type: "layout"
+        direction: "horizontal"
+        split: 60
+        children:
+          # Painel esquerdo - Formulário
+          - id: "painel_esquerdo"
+            type: "layout"
+            direction: "vertical"
+            children:
+              - id: "titulo_formulario"
+                type: "text"
+                content: "📝 Formulário de Exemplo"
+                style:
+                  bold: true
+                  foreground: "#212529"
+                  margin: 1
+              
+              - id: "formulario_basico"
+                type: "form"
+                title: "Dados Pessoais"
+                submit_label: "✅ Enviar"
+                cancel_label: "❌ Cancelar"
+                fields:
+                  - id: "nome"
+                    type: "textinput"
+                    label: "Nome Completo:"
+                    placeholder: "Digite seu nome"
+                    validation:
+                      required: true
+                      min_length: 2
+                      max_length: 50
+                    help: "Seu nome completo"
+                  
+                  - id: "email"
+                    type: "textinput"
+                    label: "E-mail:"
+                    placeholder: "seu@email.com"
+                    validation:
+                      required: true
+                      pattern: "^[^@]+@[^@]+\\.[^@]+$"
+                    help: "Endereço de e-mail válido"
+                  
+                  - id: "idade"
+                    type: "number"
+                    label: "Idade:"
+                    validation:
+                      required: true
+                      min: 18
+                      max: 120
+                    help: "Idade entre 18 e 120 anos"
+                  
+                  - id: "genero"
+                    type: "select"
+                    label: "Gênero:"
+                    validation:
+                      required: true
+                    options:
+                      - label: "👨 Masculino"
+                        value: "masculino"
+                      - label: "👩 Feminino"
+                        value: "feminino"
+                      - label: "🏳️‍⚧️ Não-binário"
+                        value: "nao-binario"
+                      - label: "❓ Prefiro não informar"
+                        value: "nao-informar"
+                    help: "Selecione seu gênero"
+                  
+                  - id: "interesses"
+                    type: "multiselect"
+                    label: "Interesses:"
+                    options:
+                      - label: "💻 Programação"
+                        value: "programacao"
+                      - label: "🎮 Games"
+                        value: "games"
+                      - label: "📚 Leitura"
+                        value: "leitura"
+                      - label: "🎵 Música"
+                        value: "musica"
+                      - label: "⚽ Esportes"
+                        value: "esportes"
+                    help: "Selecione seus interesses (múltipla escolha)"
+                  
+                  - id: "aceita_termos"
+                    type: "checkbox"
+                    label: "✅ Aceito os termos de uso"
+                    validation:
+                      required: true
+                    help: "É obrigatório aceitar os termos"
+
+          # Painel direito - Informações e Controles
+          - id: "painel_direito"
+            type: "layout"
+            direction: "vertical"
+            children:
+              - id: "titulo_info"
+                type: "text"
+                content: "ℹ️ Informações"
+                style:
+                  bold: true
+                  foreground: "#212529"
+                  margin: 1
+              
+              - id: "info_framework"
+                type: "text"
+                content: |
+                  🚀 Sobre o Shantilly
+                  
+                  Framework moderno para criação de
+                  interfaces TUI (Terminal User Interface)
+                  usando configuração declarativa YAML.
+                  
+                  ✨ Recursos:
+                  • Layouts flexíveis
+                  • Formulários avançados
+                  • Validações em tempo real
+                  • Temas customizáveis
+                  • Navegação intuitiva
+                style:
+                  foreground: "#495057"
+                  border:
+                    style: "rounded"
+                    foreground: "#6C757D"
+                  padding: 1
+                  margin: 1
+              
+              - id: "titulo_comandos"
+                type: "text"
+                content: "⌨️ Comandos Disponíveis"
+                style:
+                  bold: true
+                  foreground: "#212529"
+                  margin: 1
+              
+              - id: "lista_comandos"
+                type: "list"
+                items:
+                  - "Tab/Shift+Tab - Navegar entre campos"
+                  - "Enter - Ativar botões"
+                  - "Esc - Cancelar operações"
+                  - "Setas - Navegar em listas"
+                  - "Ctrl+R - Resetar formulário"
+                  - "Ctrl+S - Salvar dados"
+                  - "F1 - Ajuda"
+                style:
+                  foreground: "#495057"
+                  border:
+                    style: "normal"
+                    foreground: "#6C757D"
+                  padding: 1
+                  margin: 1
+              
+              - id: "botoes_acao"
+                type: "layout"
+                direction: "horizontal"
+                children:
+                  - id: "btn_ajuda"
+                    type: "button"
+                    label: "❓ Ajuda"
+                    action: "show_help"
+                    style:
+                      foreground: "#FFFFFF"
+                      background: "#17A2B8"
+                  
+                  - id: "btn_demonstracao"
+                    type: "button"
+                    label: "🎯 Demonstração"
+                    action: "run_demo"
+                    style:
+                      foreground: "#FFFFFF"
+                      background: "#28A745"
+              
+              - id: "status"
+                type: "text"
+                content: "✅ Interface carregada com sucesso!"
+                style:
+                  foreground: "#28A745"
+                  background: "#D4EDDA"
+                  bold: true
+                  padding: 1
+                  margin: 1
+                  border:
+                    style: "rounded"
+                    foreground: "#28A745"
+
+navigation:
+  initial_focus: "nome"
+  focus_order:
+    - "nome"
+    - "email"
+    - "idade"
+    - "genero"
+    - "interesses"
+    - "aceita_termos"
+    - "formulario_basico_submit"
+    - "formulario_basico_cancel"
+    - "btn_ajuda"
+    - "btn_demonstracao"
+  
+  shortcuts:
+    reset_form:
+      key: "ctrl+r"
+      action: "reset_form"
+    save_data:
+      key: "ctrl+s"
+      action: "save_data"
+    show_help:
+      key: "f1"
+      action: "show_help"
+      global: true
+    demo_mode:
+      key: "ctrl+d"
+      action: "run_demo"
+
+events:
+  on_load:
+    - action: "initialize_theme"
+    - action: "load_default_values"
+    - action: "show_welcome_message"
+  
+  on_change:
+    nome:
+      - action: "validate_name"
+      - action: "update_character_count"
+        target: "nome"
+    
+    email:
+      - action: "validate_email_format"
+      - action: "check_email_availability"
+        async: true
+    
+    idade:
+      - action: "validate_age_range"
+      - action: "update_age_category"
+    
+    aceita_termos:
+      - action: "toggle_submit_button"
+  
+  on_submit:
+    formulario_basico:
+      - action: "validate_all_fields"
+      - action: "save_form_data"
+      - action: "show_success_message"
+      - action: "export_to_json"
+  
+  on_cancel:
+    formulario_basico:
+      - action: "confirm_cancel"
+      - action: "clear_form_data"
+      - action: "show_cancelled_message"
+
+output:
+  destination: "stdout"
+  format: "json"
+  options:
+    pretty: true
+    include_metadata: true
+    include_timestamps: true
+    include_validation_results: true
+
+# Configurações de debug e desenvolvimento
+monitoring:
+  logging:
+    enabled: true
+    level: "info"
+    output: "console"
+    format: "text"
+  
+  metrics:
+    enabled: true
+    collect_navigation_events: true
+    collect_validation_events: true
+    collect_form_submissions: true

@@ -1,0 +1,236 @@
+# =====================================================================
+# EXEMPLO SIMPLES - CONFIGURAÇÃO DO LAYOUT MANAGER
+# =====================================================================
+# Este é um exemplo básico para iniciantes aprenderem a usar
+# o sistema de configuração do Shantilly Layout Manager.
+#
+# Para usuários avançados: consulte configs/layout-manager.yaml
+# Para documentação completa: consulte internal/config/README.md
+# =====================================================================
+
+# Metadados básicos da configuração
+metadata:
+  version: "1.0.0"
+  name: "Exemplo Simples - Iniciante"
+  description: "Primeira configuração para aprender os conceitos básicos"
+  author: "Aluno Iniciante"
+  tags:
+    - exemplo
+    - iniciante
+    - aprendizado
+  created_at: "2025-10-15T00:00:00Z"
+  updated_at: "2025-10-15T00:00:00Z"
+
+# Tema básico com cores agradáveis
+globals:
+  theme:
+    name: "tema_aprendizado"
+    colors:
+      primary: "#4A90E2"      # Azul moderno
+      secondary: "#50C878"    # Verde amigável
+      accent: "#FF6B6B"       # Vermelho suave
+      success: "#32CD32"      # Verde sucesso
+      warning: "#FFD700"      # Amarelo alerta
+      error: "#DC143C"        # Vermelho erro
+      info: "#87CEEB"         # Azul informação
+      background: "#1C1C1E"   # Fundo principal
+      surface: "#2C2C2E"      # Fundo secundário
+      foreground: "#FFFFFF"   # Texto branco
+      muted: "#8E8E93"        # Texto secundário
+      border: "#48484A"       # Bordas
+      hover: "#3A3A3C"        # Ao passar o mouse
+      focus: "#4A90E2"        # Campo focado
+      selected: "#2563eb"     # Item selecionado
+      disabled: "#48484A"     # Item desabilitado
+
+# Componentes principais - começando simples
+components:
+  # Título principal da aplicação
+  - id: "titulo_principal"
+    type: "text"
+    content: "🎨 Bem-vindo ao Shantilly Layout Manager!"
+    style:
+      bold: true
+      foreground: "#4A90E2"
+
+  # Subtítulo explicativo
+  - id: "subtitulo"
+    type: "text"
+    content: "Este é um exemplo simples para você aprender"
+    style:
+      foreground: "#87CEEB"
+
+  # Área principal organizada verticalmente
+  - id: "area_principal"
+    type: "layout"
+    direction: "vertical"
+    gap: 2  # Espaço entre elementos
+    children:
+      # Seção de informações
+      - id: "secao_info"
+        type: "container"
+        direction: "vertical"
+        style:
+          border: "rounded"
+          foreground: "#50C878"
+        padding:
+          left: 2
+          right: 2
+          top: 1
+          bottom: 1
+        children:
+          - id: "titulo_secao"
+            type: "text"
+            content: "📚 Sobre esta Configuração"
+            style:
+              bold: true
+              foreground: "#50C878"
+
+          - id: "texto_explicativo"
+            type: "text"
+            content: "Esta configuração demonstra conceitos básicos como cores, textos, botões e layouts verticais."
+            style:
+              foreground: "#FFFFFF"
+
+      # Seção de interação
+      - id: "secao_interacao"
+        type: "container"
+        direction: "vertical"
+        style:
+          border: "rounded"
+          foreground: "#FF6B6B"
+        padding:
+          left: 2
+          right: 2
+          top: 1
+          bottom: 1
+        children:
+          - id: "titulo_interacao"
+            type: "text"
+            content: "🎯 Experimente!"
+            style:
+              bold: true
+              foreground: "#FF6B6B"
+
+          - id: "campo_texto"
+            type: "textinput"
+            label: "Digite algo:"
+            placeholder: "Escreva sua mensagem aqui..."
+            style:
+              foreground: "#FFFFFF"
+              background: "#2C2C2E"
+            border:
+              style: "rounded"
+              foreground: "#4A90E2"
+            dimensions:
+              width: 40
+              height: 3
+
+          - id: "botao_acao"
+            type: "button"
+            label: "🚀 Executar"
+            style:
+              foreground: "#50C878"
+              background: "#2C2C2E"
+              bold: true
+            border:
+              style: "rounded"
+              foreground: "#50C878"
+            dimensions:
+              width: 15
+              height: 3
+
+  # Lista de opções para escolher
+  - id: "lista_opcoes"
+    type: "select"
+    label: "🎛️ Opções Disponíveis"
+    title: "🎛️ Opções Disponíveis"
+    options:
+      - label: "🌟 Opção Especial"
+        value: "especial"
+      - label: "📋 Opção Básica"
+        value: "basica"
+      - label: "⚡ Opção Rápida"
+        value: "rapida"
+    style:
+      foreground: "#FFFFFF"
+      background: "#2C2C2E"
+    border:
+      style: "rounded"
+      foreground: "#4A90E2"
+    padding:
+      left: 1
+      right: 1
+      top: 1
+      bottom: 1
+
+# Navegação simples com teclado
+navigation:
+  initial_focus: "campo_texto"  # Começa com o campo de texto selecionado
+  focus_order:
+    - "campo_texto"
+    - "botao_acao"
+    - "lista_opcoes"
+  focus_cycle: "wrap"  # Volta ao início quando chegar no fim
+
+  shortcuts:
+    # Teclas básicas
+    up:
+      key: "up"
+      action: "focus_previous"
+      global: true
+    down:
+      key: "down"
+      action: "focus_next"
+      global: true
+
+    # Ações personalizadas
+    executar:
+      key: "enter"
+      action: "mostrar_mensagem"
+      component: "botao_acao"
+    ajuda:
+      key: "f1"
+      action: "mostrar_ajuda"
+      global: true
+    sair:
+      key: "ctrl+c"
+      action: "sair_aplicacao"
+      global: true
+
+# Mensagens em português brasileiro
+i18n:
+  locale: "pt-BR"
+  fallback_locale: "en-US"
+  messages:
+    "pt-BR":
+      bem_vindo: "Bem-vindo ao exemplo!"
+      instrucao: "Use as setas para navegar e Enter para executar ações."
+      erro_campo_vazio: "Por favor, digite algo no campo de texto."
+      acao_executada: "Ação executada com sucesso!"
+
+# Configurações de saída simples
+output:
+  destination: "stdout"
+  format: "yaml"
+  options:
+    pretty: true
+    include_metadata: true
+    include_timestamps: true
+
+# Configurações básicas de monitoramento
+monitoring:
+  logging:
+    enabled: true
+    level: "info"
+    output: "stdout"
+    format: "text"
+    include_timestamps: true
+  metrics:
+    enabled: true
+    interval: 60
+    collectors:
+      - "layouts_created"
+      - "navigation_events"
+
+# Dimensões padrão para este exemplo (já definido acima)

@@ -1,0 +1,66 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+docs/
+*.md
+
+# Examples (can be included separately if needed)
+examples/
+
+# Test files
+*_test.go
+test/
+tests/
+*.test
+
+# Coverage files
+*.out
+coverage/
+
+# Build artifacts
+/bin/
+/dist/
+/build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Cache
+.cache/
+.go/
+
+# Environment files
+.env
+.env.local
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+
+# Documentation build
+docs/_build/
+docs/.jekyll-cache/
